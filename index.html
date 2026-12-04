@@ -13,8 +13,13 @@ body[data-tema=light]{color-scheme:light!important}body[data-tema=dark]{color-sc
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{font-size:17px}
-html{min-height:100%}
-body{background:var(--bg);color:var(--ink);font:1rem/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip;margin:0;min-height:100vh;min-height:100lvh}
+body{background:var(--bg);color:var(--ink);font:1rem/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip;margin:0}
+/* guscio fisso: intestazione in alto, menu in basso, solo il contenuto scorre */
+html,body{height:100%;overflow:hidden}
+#app{position:fixed;inset:0;display:flex;flex-direction:column}
+#app>header{flex:none;margin-top:0}
+#scr{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+#app>#foot{position:relative;flex:none}
 .wrap{max-width:640px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 header{background:var(--band);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 10px);padding-bottom:10px;overflow:hidden}
 .hd{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center}
@@ -26,7 +31,7 @@ h1{font:700 clamp(1.1rem,5vw,1.45rem)/1.1 'Crimson Pro',Georgia,serif;letter-spa
 .hbtns{display:flex;gap:8px;align-items:center}
 #themebtn{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:999px;font:600 .9rem "Source Sans 3",sans-serif;padding:0;width:44px;height:44px;font-size:1.2rem;line-height:1;cursor:pointer}
 #editbtn{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:999px;font:700 .9rem "Source Sans 3",sans-serif;padding:8px 12px;min-height:44px;cursor:pointer}
-main{padding-block:24px calc(var(--foot,140px) + 28px)}
+main{padding-block:24px 36px}
 h2{font:700 1.75rem/1.1 'Crimson Pro',Georgia,serif;letter-spacing:-.01em;margin:0 0 4px;color:var(--vi)}
 .sub{margin:0 0 20px;color:var(--mute)}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-bottom:16px}
@@ -259,7 +264,7 @@ nav a[aria-current=page] svg{background:var(--lil);border-radius:999px;padding:3
 <header><div class="wrap">
 <div class="hd"><svg id="ros" viewBox="0 0 120 120" aria-hidden="true"></svg><div class="ht"><h1>Una sola Voce</h1><p class="day" id="day"></p></div><div class="hbtns"><button id="editbtn" type="button" hidden="">Modifica</button><button id="themebtn" type="button" aria-label="Cambia tema"></button></div></div>
 </div></header>
-<main class="wrap">
+<div id="scr"><main class="wrap">
 <section id="s-home"><div id="home-body"></div></section>
 <section id="s-canti" hidden=""><h2>Canti</h2><p class="sub">I canti da ripassare: tocca un canto per ascoltarlo, il cuore per metterlo tra i preferiti.</p><div id="canti-body"></div></section>
 <section id="s-preghiera" hidden=""><a class="back" href="#home">‹ Home</a><h2>Antifona</h2><p class="sub" id="preg-sub">Tocca l’antifona per salvarla nel tuo diario.</p><div id="preg-body"></div></section>
@@ -267,7 +272,7 @@ nav a[aria-current=page] svg{background:var(--lil);border-radius:999px;padding:3
 <section id="s-avvisi" hidden=""><h2>Appuntamenti e avvisi</h2><p class="sub">Prove, Messe e tutto quello che c'è da sapere.</p><div id="avv-body"></div></section>
 <section id="s-clip" hidden=""><h2>Clip</h2><p class="sub">Un video da guardare con calma, e su cui pregare.</p><div id="clip-body"></div></section>
 <section id="s-diario" hidden=""><h2>Il mio diario</h2><p class="sub">Quello che salvi e scrivi qui resta solo su questo telefono: non lo vede nessun altro.</p><div id="diario-body"></div></section>
-</main>
+</main></div>
 <div id="pl-back" hidden="" data-a="pclose"></div>
 <div id="player" hidden="">
 <div class="pl-top wrap">
@@ -629,7 +634,8 @@ function renderClip(){const C=D.clip||{};let h='';
   const v=$('#clip-body video');if(v&&!v.src){const w=document.createElement('p');w.className='hint';w.textContent='Sto caricando il video…';v.after(w);const done=()=>w.remove();v.addEventListener('loadeddata',done,{once:true});v.addEventListener('error',done,{once:true});hydrate(v,clipOn==='go')}if(clipOn==='go')clipOn=true}
 let clipOn=false;
 document.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.cl;if(!k)return;D.clip=D.clip||{};D.clip[k]=e.target.value;changed()});
-function render(){
+let lastTab=null;
+function render(){{const tt=tab();if(tt!==lastTab){lastTab=tt;const sc=document.getElementById('scr');if(sc)sc.scrollTop=0}}
   const t=tab();
   TABS.forEach(k=>{$('#s-'+k).hidden=k!==t});document.querySelectorAll('nav [data-t]').forEach(a=>a.setAttribute('aria-current',a.dataset.t===(NAVOF[t]||t)?'page':'false'));
   if(t!=='clip'){const cv=$('#clip-body video');if(cv&&!cv.paused)cv.pause()}
