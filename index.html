@@ -13,7 +13,8 @@ body[data-tema=light]{color-scheme:light!important}body[data-tema=dark]{color-sc
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{font-size:17px}
-body{background:var(--bg);color:var(--ink);font:1rem/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip;margin:0}
+html{min-height:100%}
+body{background:var(--bg);color:var(--ink);font:1rem/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip;margin:0;min-height:100vh;min-height:100lvh}
 .wrap{max-width:640px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 header{background:var(--band);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 10px);padding-bottom:10px;overflow:hidden}
 .hd{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center}
@@ -218,7 +219,7 @@ h2{font:700 1.75rem/1.1 'Crimson Pro',Georgia,serif;letter-spacing:-.01em;margin
 .evh{margin:0 0 8px;font-weight:700;color:var(--mute);font-size:.9rem}
 .clist{margin:0;padding-left:1.5em;display:grid;gap:6px;font-size:1.05rem}
 .clink{border:0;background:none;padding:2px 0;font:inherit;font-weight:700;color:var(--vi);text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:left}
-.clink::after{content:"  ▶";font-size:.75em}
+.clink::after{content:"  ▶︎";font-size:.75em}
 .evx textarea{margin-top:10px}
 .homeag h3{font:700 1.3rem/1.2 'Crimson Pro',Georgia,serif;margin:6px 0 10px;color:var(--vi)}
 #player.modal{left:12px;right:12px;top:calc(env(safe-area-inset-top,0px) + 48px);bottom:calc(var(--foot,140px) + 12px);border-radius:22px;box-shadow:0 20px 60px rgba(0,0,0,.45);overflow:hidden}
@@ -419,9 +420,9 @@ function syncHtml(c){const R=c.righe,j=sync.j,N=R.length;
 <div class="ed"><button class="btn ghost" data-a="sstart" type="button">Avvia da capo</button><button class="btn ghost" data-a="sback" type="button">Indietro di una riga</button><button class="btn ghost" data-a="sstop" type="button">Chiudi</button></div></div>`}
 const fmtT=t=>t==null?'—':Math.floor(t/60)+':'+(t%60).toFixed(1).padStart(4,'0').replace('.',',');
 function fixRow(R,i){const r=R[i],prev=R.slice(0,i).reverse().find(x=>x.t!=null),bad=r.t!=null&&prev&&prev.t>=r.t;
-  return `<li data-i="${i}"><span class="ft${bad?' bad':''}">${fmtT(r.t)}</span><span class="fs" contenteditable="plaintext-only" spellcheck="false" data-fi="${i}" aria-label="Testo della riga">${esc(r.s)}</span><div class="fb"><button data-a="fplay" data-i="${i}" type="button" aria-label="Ascolta da qui">▶ Ascolta</button><button data-a="fm" data-i="${i}" type="button" aria-label="Prima">− prima</button><button data-a="fp" data-i="${i}" type="button" aria-label="Dopo">+ dopo</button><button class="qui" data-a="fset" data-i="${i}" type="button">Qui</button></div><span class="pb"></span></li>`}
+  return `<li data-i="${i}"><span class="ft${bad?' bad':''}">${fmtT(r.t)}</span><span class="fs" contenteditable="plaintext-only" spellcheck="false" data-fi="${i}" aria-label="Testo della riga">${esc(r.s)}</span><div class="fb"><button data-a="fplay" data-i="${i}" type="button" aria-label="Ascolta da qui">▶︎ Ascolta</button><button data-a="fm" data-i="${i}" type="button" aria-label="Prima">− prima</button><button data-a="fp" data-i="${i}" type="button" aria-label="Dopo">+ dopo</button><button class="qui" data-a="fset" data-i="${i}" type="button">Qui</button></div><span class="pb"></span></li>`}
 function fixHtml(c){const R=c.righe;
-  return `<div class="sync fix"><p class="hint"><b>▶ Ascolta</b>: la musica riparte da poco prima di quella riga. La riga che si colora (con la barretta che scorre sotto) è quella che vedranno i coristi.<br>Si colora <b>troppo tardi</b>? Tocca <b>− prima</b>. <b>Troppo presto</b>? Tocca <b>+ dopo</b> (ogni tocco sposta di un quarto di secondo).<br>Oppure ferma la musica nel punto esatto e tocca <b>Qui</b>.<br>Per correggere le parole tocca il testo della riga e scrivi.</p><div class="fhd"><audio controls preload="auto" data-src="${esc(vsrc(c))}" data-alt="${esc(asrc(c))}"></audio><p class="fnow" id="fnow">0:00,0</p></div>
+  return `<div class="sync fix"><p class="hint"><b>▶︎ Ascolta</b>: la musica riparte da poco prima di quella riga. La riga che si colora (con la barretta che scorre sotto) è quella che vedranno i coristi.<br>Si colora <b>troppo tardi</b>? Tocca <b>− prima</b>. <b>Troppo presto</b>? Tocca <b>+ dopo</b> (ogni tocco sposta di un quarto di secondo).<br>Oppure ferma la musica nel punto esatto e tocca <b>Qui</b>.<br>Per correggere le parole tocca il testo della riga e scrivi.</p><div class="fhd"><audio controls preload="auto" data-src="${esc(vsrc(c))}" data-alt="${esc(asrc(c))}"></audio><p class="fnow" id="fnow">0:00,0</p></div>
 <ol class="fx">${R.map((r,i)=>fixRow(R,i)).join('')}</ol>
 <div class="ed"><button class="btn ghost" data-a="sstop" type="button">Chiudi</button></div></div>`}
 let fixK=-2;
@@ -455,12 +456,12 @@ function renderCanti(){
   let h='';
   if(edit){h+=addForm();cview='tutti'}
   const G=D.giorno&&find(D.giorno);
-  if(G)h+=`<div class="giorno"><small>Canto del giorno</small><b>${esc(G.t)}</b>${G.nota?`<span>${esc(G.nota)}</span>`:''}<p>Hai solo 5 minuti? Ripassa questo.</p><button class="btn gold" data-a="play" data-id="${esc(G.id)}" data-ctx="giorno" type="button">▶ Ascolta</button></div>`;
+  if(G)h+=`<div class="giorno"><small>Canto del giorno</small><b>${esc(G.t)}</b>${G.nota?`<span>${esc(G.nota)}</span>`:''}<p>Hai solo 5 minuti? Ripassa questo.</p><button class="btn gold" data-a="play" data-id="${esc(G.id)}" data-ctx="giorno" type="button">▶︎ Ascolta</button></div>`;
   const PF=prefList();
   h+=`<div class="seg" role="group" aria-label="Elenco"><button data-a="view" data-v="tutti" type="button" aria-pressed="${cview==='tutti'}">Tutti</button><button data-a="view" data-v="pref" type="button" aria-pressed="${cview==='pref'}">♥ Preferiti${PF.length?' ('+PF.length+')':''}</button></div>`;
   if(cview==='pref'){
     if(!PF.length)h+=`<div class="empty"><b>Nessun preferito</b>Tocca il cuore accanto a un canto per aggiungerlo qui. Poi li ascolti tutti di seguito.</div>`;
-    else h+=`<button class="btn playall" data-a="playall" type="button">▶ Ascolta tutti di seguito</button><ol class="canti">${PF.map(c=>item(c,'pref')).join('')}</ol>`;
+    else h+=`<button class="btn playall" data-a="playall" type="button">▶︎ Ascolta tutti di seguito</button><ol class="canti">${PF.map(c=>item(c,'pref')).join('')}</ol>`;
   }else{
     if(!D.canti.length)h+=`<div class="empty"><b>Nessun canto per ora</b>Qui arriveranno i canti da ripassare.</div>`;
     else h+=`<ol class="canti">${D.canti.map(c=>item(c,'tutti')).join('')}</ol>`;
@@ -623,7 +624,7 @@ function renderClip(){const C=D.clip||{};let h='';
   if(edit)h+=`<div class="clipform"><label>Titolo<input data-cl="titolo" value="${esc(C.titolo||'')}"></label><label>Da dove viene (es. The Chosen · stagione 1)<input data-cl="fonte" value="${esc(C.fonte||'')}"></label><label>Testo sotto il video (una frase, una preghiera…)<textarea data-cl="testo" rows="3">${esc(C.testo||'')}</textarea></label><label>Riferimento del testo<input data-cl="rif" value="${esc(C.rif||'')}"></label><p class="hint">Per cambiare il video mandalo a Claude in chat.</p></div>`;
   if(!C.file){h+=`<div class="empty"><b>Nessuna clip per ora</b>Presto qui ci sarà un nuovo video.</div>`;$('#clip-body').innerHTML=h;return}
   const ok=s=>/^[a-z0-9][a-z0-9\/_.-]*$/i.test(s||'');
-  h+=`<article class="clip"><h3>${esc(C.titolo||'')}</h3>${C.fonte?`<p class="cf">${esc(C.fonte)}</p>`:''}<div id="clip-media">${clipOn?`<video class="vid" controls playsinline data-src="${esc(C.file)}"${ok(C.poster)?` poster="${esc(C.poster)}"`:''}></video>`:`<button class="cposter" data-a="clipgo" type="button"${ok(C.poster)?` style="background-image:url('${esc(C.poster)}')"`:''}><span>▶ Guarda il video</span></button>`}</div>${C.testo?`<p class="ct">${esc(C.testo)}${C.rif?`<cite>${esc(C.rif)}</cite>`:''}</p>`:''}</article>`;
+  h+=`<article class="clip"><h3>${esc(C.titolo||'')}</h3>${C.fonte?`<p class="cf">${esc(C.fonte)}</p>`:''}<div id="clip-media">${clipOn?`<video class="vid" controls playsinline data-src="${esc(C.file)}"${ok(C.poster)?` poster="${esc(C.poster)}"`:''}></video>`:`<button class="cposter" data-a="clipgo" type="button"${ok(C.poster)?` style="background-image:url('${esc(C.poster)}')"`:''}><span>▶︎ Guarda il video</span></button>`}</div>${C.testo?`<p class="ct">${esc(C.testo)}${C.rif?`<cite>${esc(C.rif)}</cite>`:''}</p>`:''}</article>`;
   $('#clip-body').innerHTML=h;
   const v=$('#clip-body video');if(v&&!v.src){const w=document.createElement('p');w.className='hint';w.textContent='Sto caricando il video…';v.after(w);const done=()=>w.remove();v.addEventListener('loadeddata',done,{once:true});v.addEventListener('error',done,{once:true});hydrate(v,clipOn==='go')}if(clipOn==='go')clipOn=true}
 let clipOn=false;
@@ -705,7 +706,7 @@ $('#fs-minus').addEventListener('click',()=>{k-=.1;size()});
 $('#fs-plus').addEventListener('click',()=>{k+=.1;size()});
 size();
 const sysDark=()=>matchMedia('(prefers-color-scheme: dark)').matches;
-function themeApply(t){const b=document.body;if(t){b.dataset.tema=t;b.style.setProperty('color-scheme',t,'important')}const dark=(b.dataset.tema||(sysDark()?'dark':'light'))==='dark';const tb=$('#themebtn');tb.textContent=dark?'☀':'☾';tb.setAttribute('aria-label',dark?'Passa al tema chiaro':'Passa al tema scuro');tb.title=tb.getAttribute('aria-label')}
+function themeApply(t){const b=document.body;if(t){b.dataset.tema=t;b.style.setProperty('color-scheme',t,'important')}const dark=(b.dataset.tema||(sysDark()?'dark':'light'))==='dark';const tb=$('#themebtn');tb.textContent=dark?'☀︎':'☾';tb.setAttribute('aria-label',dark?'Passa al tema chiaro':'Passa al tema scuro');tb.title=tb.getAttribute('aria-label')}
 themeApply(store.get('coro-theme',null));
 $('#themebtn').addEventListener('click',()=>{const dark=(document.body.dataset.tema||(sysDark()?'dark':'light'))==='dark';const nt=dark?'light':'dark';store.set('coro-theme',nt);themeApply(nt)});
 const footRO=new ResizeObserver(()=>document.documentElement.style.setProperty('--foot',$('#foot').offsetHeight+'px'));footRO.observe($('#foot'));
