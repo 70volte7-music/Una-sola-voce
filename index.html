@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Una sola Voce"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#5a1426"><meta name="description" content="L'app del coro: canti, antifona, letture del giorno, diario e appuntamenti."></head><body><title>Una Sola Voce</title>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Una sola Voce"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#5a1426"><meta name="description" content="L'app del coro: canti, antifona, letture del giorno, risonanza e appuntamenti."></head><body><title>Una Sola Voce</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link id="fonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap">
 <style id="st">
@@ -50,7 +50,7 @@ h2{font:700 1.75rem/1.1 'Crimson Pro',Georgia,serif;letter-spacing:-.01em;margin
 .sv{cursor:pointer;border-radius:6px;padding:2px 6px;margin-left:-6px;transition:background .2s}
 .sv.saved{background:color-mix(in srgb,#f0cf8a 45%,transparent)}
 .verse .sv.saved{background:rgba(240,207,138,.3)}
-.sv.saved::after{content:"  ✓ nel diario";font:700 .75rem "Source Sans 3",sans-serif;color:var(--gold);white-space:nowrap}
+.sv.saved::after{content:"  ✓ nella risonanza";font:700 .75rem "Source Sans 3",sans-serif;color:var(--gold);white-space:nowrap}
 .verse .sv.saved::after{color:#f0cf8a}
 .refs{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:0 0 20px;padding:18px 20px;border-radius:16px;background:var(--lil);border:1px solid var(--line)}
 .refs dt{font-weight:700;color:var(--vi)}
@@ -283,11 +283,11 @@ nav a[aria-current=page] svg{background:var(--lil);border-radius:999px;padding:3
 <div id="scr"><main class="wrap">
 <section id="s-home"><div id="home-body"></div></section>
 <section id="s-canti" hidden=""><h2>Canti</h2><p class="sub">I canti da ripassare: tocca un canto per ascoltarlo, il cuore per metterlo tra i preferiti.</p><div id="canti-body"></div></section>
-<section id="s-preghiera" hidden=""><a class="back" href="#home">‹ Home</a><h2>Antifona</h2><p class="sub" id="preg-sub">Tocca l’antifona per salvarla nel tuo diario.</p><div id="preg-body"></div></section>
+<section id="s-preghiera" hidden=""><a class="back" href="#home">‹ Home</a><h2>Antifona</h2><p class="sub" id="preg-sub">Tocca l’antifona per salvarla nella tua risonanza.</p><div id="preg-body"></div></section>
 <section id="s-letture" hidden=""><h2>Letture del giorno</h2><p class="sub" id="lett-sub">Le letture della Messa di oggi.</p><div id="lett-body"></div></section>
 <section id="s-avvisi" hidden=""><h2>Appuntamenti e avvisi</h2><p class="sub">Prove, Messe e tutto quello che c'è da sapere.</p><div id="avv-body"></div></section>
 <section id="s-clip" hidden=""><h2>Clip</h2><p class="sub">Un video da guardare con calma, e su cui pregare.</p><div id="clip-body"></div></section>
-<section id="s-diario" hidden=""><h2>Il mio diario</h2><p class="sub">Quello che salvi e scrivi qui resta solo su questo telefono: non lo vede nessun altro.</p><div id="diario-body"></div></section>
+<section id="s-diario" hidden=""><h2>La mia risonanza</h2><p class="sub">Quello che salvi e scrivi qui resta solo su questo telefono: non lo vede nessun altro.</p><div id="diario-body"></div></section>
 </main></div>
 <div id="pl-back" hidden="" data-a="pclose"></div>
 <div id="player" hidden="">
@@ -305,7 +305,7 @@ nav a[aria-current=page] svg{background:var(--lil);border-radius:999px;padding:3
 <a href="#home" data-t="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"></path><path d="M5 10v10h14V10"></path><path d="M10 20v-6h4v6"></path></svg>Home</a>
 <a href="#canti" data-t="canti"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="17" cy="16" r="3"></circle></svg>Canti</a>
 <a href="#letture" data-t="letture"><svg viewBox="0 0 24 24"><path d="M2 5c3-1 6-1 10 1v14c-4-2-7-2-10-1z"></path><path d="M22 5c-3-1-6-1-10 1v14c4-2 7-2 10-1z"></path></svg>Letture</a>
-<a href="#diario" data-t="diario"><svg viewBox="0 0 24 24"><path d="M6 3h11a2 2 0 0 1 2 2v16H7a2 2 0 0 1-2-2V4a1 1 0 0 1 1-1z"></path><path d="M5 18a2 2 0 0 1 2-2h12"></path><path d="M9 7h6M9 11h4"></path></svg>Diario</a>
+<a href="#diario" data-t="diario"><svg viewBox="0 0 24 24"><path d="M6 3h11a2 2 0 0 1 2 2v16H7a2 2 0 0 1-2-2V4a1 1 0 0 1 1-1z"></path><path d="M5 18a2 2 0 0 1 2-2h12"></path><path d="M9 7h6M9 11h4"></path></svg>Risonanza</a>
 <a href="#clip" data-t="clip"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="15" height="14" rx="2"></rect><path d="M17 10l5-3v10l-5-3z"></path></svg>Clip</a>
 <a href="#avvisi" data-t="avvisi"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>Appuntamenti</a>
 </div></nav>
@@ -581,7 +581,7 @@ function renderLett(){
   if(V('versetto'))h+=antHtml();
   const short=R.filter(([,k])=>V(k).length<=90),long=R.filter(([,k])=>V(k).length>90);
   if(short.length)h+=`<dl class="refs">${short.map(([l,k])=>`<dt>${l}</dt><dd>${esc(V(k))}</dd>`).join('')}</dl>`;
-  if(long.length)h+=`<p class="sub" style="margin-top:-4px">Tocca le frasi che ti colpiscono: finiscono insieme nel tuo diario.</p>`+long.map(([l,k])=>readingHtml(l,k,V(k))).join('');
+  if(long.length)h+=`<p class="sub" style="margin-top:-4px">Tocca le frasi che ti colpiscono: finiscono insieme nella tua risonanza.</p>`+long.map(([l,k])=>readingHtml(l,k,V(k))).join('');
   if(!R.length&&!V('ricorrenza'))h+=`<div class="empty" style="margin-bottom:20px">Le letture di oggi non sono ancora state inserite.</div>`;
   $('#lett-body').innerHTML=h;
 }
@@ -589,7 +589,7 @@ const SHARE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M8 7l4
 const FWD='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5l7 7-7 7M21 12H10a7 7 0 0 0-7 7"/></svg>';
 let askSend=null;
 const waNum=()=>{let d=String(D.waCoro||'').replace(/\D/g,'');if(d.startsWith('00'))d=d.slice(2);if(d.length===10&&d[0]==='3')d='39'+d;return d};
-const shareText=(x,nome)=>{let o=nome?'🙏 Dal diario di '+nome:'🙏 Dal diario – Una sola Voce';
+const shareText=(x,nome)=>{let o=nome?'🙏 Dalla risonanza di '+nome:'🙏 Dalla risonanza – Una sola Voce';
   if(x.tipo==='passo'){o+='\n\n«'+passoText(x)+'»'+(x.fonte?'\n('+x.fonte+')':'');if(x.nota)o+='\n\n'+x.nota}else o+='\n\n'+(x.testo||'');return o};
 const waUrl=(n,t)=>'https://wa.me/'+(n||'')+'?text='+encodeURIComponent(t);
 const inFrame=(()=>{try{return window.top!==window}catch(e){return true}})();
@@ -614,10 +614,10 @@ function calHtml(has){const [Y,M]=calM.split('-').map(Number);const first=new Da
       :`<span class="cd${iso===TODAY?' today':''}">${d}</span>`}
   return `<div class="dcal"><div class="dcal-h"><button data-a="calp" type="button" aria-label="Mese precedente">‹</button><b>${MESI[M-1].replace(/^./,c=>c.toUpperCase())} ${Y}</b><button data-a="caln" type="button" aria-label="Mese successivo">›</button></div><div class="dcal-g">${g}</div><p class="dcal-k"><i></i> giorni in cui hai salvato o scritto qualcosa</p></div>`}
 function renderDiario(){
-  let h=canStore?'':`<div class="empty" style="margin-bottom:16px"><b>Su questo telefono il diario non si può salvare</b>Puoi scrivere, ma quando chiudi l'app quello che hai scritto si perde.</div>`;
-  h+=`<div class="diary-new"><label>Scrivi un pensiero o una preghiera<textarea id="d-new" placeholder="Quello che hai nel cuore oggi…"></textarea></label><button class="btn" data-a="dadd" type="button">Salva nel diario</button></div>`;
+  let h=canStore?'':`<div class="empty" style="margin-bottom:16px"><b>Su questo telefono la risonanza non si può salvare</b>Puoi scrivere, ma quando chiudi l'app quello che hai scritto si perde.</div>`;
+  h+=`<div class="diary-new"><label>Scrivi un pensiero o una preghiera<textarea id="d-new" placeholder="Quello che hai nel cuore oggi…"></textarea></label><button class="btn" data-a="dadd" type="button">Salva nella risonanza</button></div>`;
   if(edit)h=`<div class="form" style="margin-bottom:18px"><h3>Numero per «Al coro»</h3><label>Numero WhatsApp che riceve le preghiere<input id="d-wa" inputmode="tel" value="${esc(D.waCoro||'')}" placeholder="es. 333 1234567"></label><p class="sub" style="margin:0">Se lo lasci vuoto, WhatsApp chiede a chi mandarla.</p></div>`+h;
-  if(!DIA.length){h+=`<div class="empty"><b>Il diario è vuoto</b>Nelle letture tocca le frasi che ti colpiscono per salvarle qui.</div>`;$('#diario-body').innerHTML=h;return}
+  if(!DIA.length){h+=`<div class="empty"><b>La risonanza è vuota</b>Nelle letture tocca le frasi che ti colpiscono per salvarle qui.</div>`;$('#diario-body').innerHTML=h;return}
   const by={};DIA.forEach(x=>{(by[dDay(x)]=by[dDay(x)]||[]).push(x)});const has={};Object.keys(by).forEach(k=>has[k]=by[k].length);
   if(selDay&&!by[selDay])selDay=null;
   h+=`<h3 class="dsec">Calendario</h3>`+calHtml(has);
