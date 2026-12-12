@@ -27,7 +27,8 @@ header{background:var(--band);color:#fff;margin-top:calc(-1*env(safe-area-inset-
 .day{margin:0;font-size:.85rem;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .day::first-letter{text-transform:uppercase}
 h1{font:700 clamp(1.1rem,5vw,1.45rem)/1.1 'Crimson Pro',Georgia,serif;letter-spacing:-.01em;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#ros{width:44px;height:44px;border-radius:11px}
+#ros{width:46px;height:46px;border-radius:12px;flex:none;display:block;object-fit:cover}
+.ht h1{display:inline-block;max-width:100%;border-bottom:2px solid #e6b75c;padding-bottom:2px;margin-bottom:3px}
 .hbtns{display:flex;gap:8px;align-items:center}
 #themebtn{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:999px;font:600 .9rem "Source Sans 3",sans-serif;padding:0;width:44px;height:44px;font-size:1.2rem;line-height:1;cursor:pointer}
 #editbtn{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:999px;font:700 .9rem "Source Sans 3",sans-serif;padding:8px 12px;min-height:44px;cursor:pointer}
@@ -280,7 +281,7 @@ nav a[aria-current=page] svg{background:var(--lil);border-radius:999px;padding:3
 </style>
 <div id="app">
 <header><div class="wrap">
-<div class="hd"><svg id="ros" viewBox="0 0 120 120" aria-hidden="true"></svg><div class="ht"><h1>Una sola Voce</h1><p class="day" id="day"></p></div><div class="hbtns"><button id="editbtn" type="button" hidden="">Modifica</button><button id="themebtn" type="button" aria-label="Cambia tema"></button></div></div>
+<div class="hd"><img id="ros" src="icon-180.png" alt="" aria-hidden="true"><div class="ht"><h1>Una sola Voce</h1><p class="day" id="day"></p></div><div class="hbtns"><button id="editbtn" type="button" hidden="">Modifica</button><button id="themebtn" type="button" aria-label="Cambia tema"></button></div></div>
 </div></header>
 <div id="scr"><main class="wrap">
 <section id="s-home"><div id="home-body"></div></section>
@@ -346,9 +347,7 @@ cview=store.get('coro-view','tutti')==='pref'?'pref':'tutti';
 const prefList=()=>PREF.map(find).filter(Boolean);
 $('#day').textContent=new Date().toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'});
 
-{let r='<rect width="120" height="120" rx="26" fill="#f7efe6"/><g transform="translate(60 100) scale(1.05)" stroke="#6d1a2c" stroke-width="2.4" fill="none" stroke-linecap="round"><path d="M0 0V-62"/>';
-for(let i=0;i<4;i++){const y=-26-i*10;r+=`<ellipse cx="-5" cy="${y}" rx="4" ry="8" transform="rotate(-30 -5 ${y})"/><ellipse cx="5" cy="${y-4}" rx="4" ry="8" transform="rotate(30 5 ${y-4})"/>`}
-$('#ros').innerHTML=r+'<ellipse cx="0" cy="-70" rx="3.6" ry="7.5"/></g>'}
+
 
 function field(path,lab,big){const [a,b]=path.split('.');const v=esc(a==='day'?(D.giorni[TODAY]?D.giorni[TODAY][b]:V(b)):D[a][b]);return `<label>${lab}${big?`<textarea data-f="${path}">${v}</textarea>`:`<input data-f="${path}" value="${v}">`}</label>`}
 
