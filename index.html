@@ -1,4 +1,5 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Una sola Voce"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#5a1426"><meta name="description" content="L'app del coro: canti, antifona, letture del giorno, risonanza e appuntamenti."></head><body><title>Una Sola Voce</title>
+<meta name="claude:search" content="App web di un coro parrocchiale, in bordeaux e oro, per ripassare i canti con il testo che scorre a tempo, leggere le letture e l'antifona del giorno, vedere gli appuntamenti e tenere una risonanza personale. La sezione Media raccoglie un elenco di video da guardare e di podcast da ascoltare. Simile a un libretto dei canti digitale.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link id="fonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap">
 <style id="st">
@@ -145,6 +146,10 @@ h2{font:700 1.75rem/1.1 'Crimson Pro',Georgia,serif;letter-spacing:-.01em;margin
 .clip .ct{margin:16px 0 0;font:400 calc(1.25rem * var(--k,1))/1.6 'Crimson Pro',Georgia,serif;white-space:pre-line}
 .clip .ct cite{display:block;margin-top:6px;font:700 .85rem "Source Sans 3",sans-serif;color:var(--rub);font-style:normal}
 .clipform{display:grid;gap:12px;margin-bottom:20px;padding:16px;border:2px solid var(--gold);border-radius:16px}
+.mlist{display:grid;gap:32px}
+.pod{padding:18px 18px 20px;border-radius:16px;background:var(--lil);border:1px solid var(--line)}
+.pod .podgo{width:100%;min-height:56px;font-size:1.1rem}
+.pod audio{display:block;width:100%}
 .vid{display:block;width:100%;max-height:70vh;margin-top:10px;border-radius:14px;background:#000}
 .hint{margin:0;color:var(--mute);font-size:.9rem}
 .empty{padding:28px 20px;border:2px dashed var(--line);border-radius:16px;text-align:center;color:var(--mute)}
@@ -291,7 +296,7 @@ nav a[aria-current=page] svg{background:var(--lil);border-radius:999px;padding:3
 <section id="s-preghiera" hidden=""><a class="back" href="#home">‹ Home</a><h2>Antifona</h2><p class="sub" id="preg-sub">Tocca l’antifona per salvarla nella tua risonanza.</p><div id="preg-body"></div></section>
 <section id="s-letture" hidden=""><h2>Letture del giorno</h2><p class="sub" id="lett-sub">Le letture della Messa di oggi.</p><div id="lett-body"></div></section>
 <section id="s-avvisi" hidden=""><h2>Appuntamenti e avvisi</h2><p class="sub">Prove, Messe e tutto quello che c'è da sapere.</p><div id="avv-body"></div></section>
-<section id="s-clip" hidden=""><h2>Clip</h2><p class="sub">Un video da guardare con calma, e su cui pregare.</p><div id="clip-body"></div></section>
+<section id="s-media" hidden=""><h2>Media</h2><p class="sub">Video da guardare e podcast da ascoltare con calma, e su cui pregare.</p><div id="media-body"></div></section>
 <section id="s-diario" hidden=""><h2>La mia risonanza</h2><p class="sub">Quello che salvi e scrivi qui resta solo su questo telefono: non lo vede nessun altro.</p><div id="diario-body"></div></section>
 </main></div>
 <div id="pl-back" hidden="" data-a="pclose"></div>
@@ -311,7 +316,7 @@ nav a[aria-current=page] svg{background:var(--lil);border-radius:999px;padding:3
 <a href="#canti" data-t="canti"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="17" cy="16" r="3"></circle></svg>Canti</a>
 <a href="#letture" data-t="letture"><svg viewBox="0 0 24 24"><path d="M2 5c3-1 6-1 10 1v14c-4-2-7-2-10-1z"></path><path d="M22 5c-3-1-6-1-10 1v14c4-2 7-2 10-1z"></path></svg>Letture</a>
 <a href="#diario" data-t="diario"><svg viewBox="0 0 24 24"><path d="M6 3h11a2 2 0 0 1 2 2v16H7a2 2 0 0 1-2-2V4a1 1 0 0 1 1-1z"></path><path d="M5 18a2 2 0 0 1 2-2h12"></path><path d="M9 7h6M9 11h4"></path></svg>Risonanza</a>
-<a href="#clip" data-t="clip"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="15" height="14" rx="2"></rect><path d="M17 10l5-3v10l-5-3z"></path></svg>Clip</a>
+<a href="#media" data-t="media"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"></rect><path d="M10 9.5v5l4.5-2.5z"></path></svg>Media</a>
 <a href="#avvisi" data-t="avvisi"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>Appuntamenti</a>
 </div></nav>
 </div>
@@ -321,7 +326,7 @@ nav a[aria-current=page] svg{background:var(--lil);border-radius:999px;padding:3
 {
 const $=s=>document.querySelector(s);
 const SRC={};
-[['title','title'],['meta','meta[name="claude:viewport-fit-sides"]'],['fonts','#fonts'],['st','#st'],['app','#app'],['main','#main']].forEach(([k,s])=>{const el=$(s);SRC[k]=el?el.outerHTML:''});
+[['title','title'],['search','meta[name="claude:search"]'],['meta','meta[name="claude:viewport-fit-sides"]'],['fonts','#fonts'],['st','#st'],['app','#app'],['main','#main']].forEach(([k,s])=>{const el=$(s);SRC[k]=el?el.outerHTML:''});
 const RESET=(document.head.querySelector('style')||{}).textContent||'';
 let D;try{D=JSON.parse($('#dati').textContent)}catch(e){D={}}
 D.canti=D.canti||[];D.avvisi=D.avvisi||[];D.giorni=D.giorni||{};D.base=D.base||{};
@@ -333,14 +338,14 @@ function ensureDay(){if(!D.giorni[TODAY]){const o={};DAYF.forEach(k=>o[k]='');D.
 D.canti.forEach((c,i)=>{if(!c.id)c.id='c'+i+'-'+String(c.t||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').slice(0,24)});
 let edit=false,dirty=false,canEdit=false,art=null,assets=null,toDelete=[],openVid=null,sync=null;
 let cview='tutti',plist=null,cur=null,curK=-2,raf=0;
-const TABS=['home','canti','preghiera','letture','avvisi','diario','clip'];
+const TABS=['home','canti','preghiera','letture','avvisi','diario','media'];
 const NAVOF={preghiera:'home'};
 const LETT='https://www.chiesacattolica.it/liturgia-del-giorno/';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const okUrl=u=>/^https:\/\/[^\s]+$/i.test(u||'');
 const lines=t=>String(t||'').split('\n').filter(x=>x.trim()).map(x=>'<p>'+esc(x)+'</p>').join('');
 const dataIt=iso=>{try{return new Date(iso+'T12:00:00').toLocaleDateString('it-IT',{day:'numeric',month:'long'})}catch(e){return iso}};
-const tab=()=>{const h=location.hash.slice(1);return TABS.includes(h)?h:'home'};
+const tab=()=>{let h=location.hash.slice(1);if(h==='clip')h='media';return TABS.includes(h)?h:'home'};
 const find=id=>D.canti.find(c=>c.id===id);
 const isK=c=>c.tipo==='karaoke';
 const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -661,21 +666,32 @@ function renderAvv(){
   else h+=agenda(L,'avv');
   $('#avv-body').innerHTML=h;
 }
-function renderClip(){const C=D.clip||{};let h='';
-  if(edit)h+=`<div class="clipform"><label>Titolo<input data-cl="titolo" value="${esc(C.titolo||'')}"></label><label>Da dove viene (es. The Chosen · stagione 1)<input data-cl="fonte" value="${esc(C.fonte||'')}"></label><label>Testo sotto il video (una frase, una preghiera…)<textarea data-cl="testo" rows="3">${esc(C.testo||'')}</textarea></label><label>Riferimento del testo<input data-cl="rif" value="${esc(C.rif||'')}"></label><p class="hint">Per cambiare il video mandalo a Claude in chat.</p></div>`;
-  if(!C.file){h+=`<div class="empty"><b>Nessuna clip per ora</b>Presto qui ci sarà un nuovo video.</div>`;$('#clip-body').innerHTML=h;return}
-  const ok=s=>/^[a-z0-9][a-z0-9\/_.-]*$/i.test(s||'');
-  h+=`<article class="clip"><h3>${esc(C.titolo||'')}</h3>${C.fonte?`<p class="cf">${esc(C.fonte)}</p>`:''}<div id="clip-media">${clipOn?`<video class="vid" controls playsinline data-src="${esc(C.file)}"${ok(C.poster)?` poster="${esc(C.poster)}"`:''}></video>`:`<button class="cposter" data-a="clipgo" type="button"${ok(C.poster)?` style="background-image:url('${esc(C.poster)}')"`:''}><span>▶︎ Guarda il video</span></button>`}</div>${C.testo?`<p class="ct">${esc(C.testo)}${C.rif?`<cite>${esc(C.rif)}</cite>`:''}</p>`:''}</article>`;
-  $('#clip-body').innerHTML=h;
-  const v=$('#clip-body video');if(v&&!v.src){const w=document.createElement('p');w.className='hint';w.textContent='Sto caricando il video…';v.after(w);const done=()=>w.remove();v.addEventListener('loadeddata',done,{once:true});v.addEventListener('error',done,{once:true});hydrate(v,clipOn==='go')}if(clipOn==='go')clipOn=true}
-let clipOn=false;
-document.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.cl;if(!k)return;D.clip=D.clip||{};D.clip[k]=e.target.value;changed()});
+/* ---------- media: Guarda (video) e Ascolta (podcast), un elenco ciascuno, il più recente in cima ---------- */
+{const M=D.media&&typeof D.media==='object'?D.media:{};if(!Array.isArray(M.video))M.video=D.clip&&D.clip.file?[D.clip]:[];if(!Array.isArray(M.audio))M.audio=[];D.media=M;delete D.clip}
+let mview='guarda',mOn=null,mGo=false,mEd=null;
+const okF=s=>/^[a-z0-9][a-z0-9\/_.-]*$/i.test(s||'');
+function mForm(kd,x,i){const f=(k,l,big)=>`<label>${l}${big?`<textarea data-me="${kd}|${i}|${k}" rows="3">${esc(x[k]||'')}</textarea>`:`<input data-me="${kd}|${i}|${k}" value="${esc(x[k]||'')}">`}</label>`;const v=kd==='video';
+  return `<div class="clipform">${f('titolo','Titolo')}${f('fonte',v?'Da dove viene (es. The Chosen · stagione 1)':'Chi parla, o da dove viene')}${v?'':f('durata','Durata (es. 25 min)')}${f('testo',v?'Testo sotto il video (una frase, una preghiera…)':'Descrizione (facoltativa)',true)}${v?f('rif','Riferimento del testo'):''}<div class="ed"><button class="btn ghost" data-a="mup" data-mk="${kd}" data-i="${i}" type="button"${i?'':' disabled'}>Sposta su</button><button class="btn ghost" data-a="mdel" data-mk="${kd}" data-i="${i}" type="button">Togli dall'elenco</button></div></div>`}
+function vItem(x,i){const on=mOn==='v'+i,p=okF(x.poster)?x.poster:'';
+  const med=!okF(x.file)?'':on?`<video class="vid" controls playsinline data-src="${esc(x.file)}"${p?` poster="${esc(p)}"`:''}></video>`:`<button class="cposter" data-a="mgo" data-m="v${i}" type="button"${p?` style="background-image:url('${esc(p)}')"`:''}><span>▶︎ Guarda il video</span></button>`;
+  return `<article class="clip">${edit?mForm('video',x,i):''}<h3>${esc(x.titolo||'')}</h3>${x.fonte?`<p class="cf">${esc(x.fonte)}</p>`:''}${med}${x.testo?`<p class="ct">${esc(x.testo)}${x.rif?`<cite>${esc(x.rif)}</cite>`:''}</p>`:''}</article>`}
+function aItem(x,i){const on=mOn==='a'+i,sub=[x.fonte,x.durata].filter(Boolean).join(' · ');
+  const med=!okF(x.file)?'':on?`<audio controls preload="auto" data-src="${esc(x.file)}"></audio>`:`<button class="btn podgo" data-a="mgo" data-m="a${i}" type="button">▶︎ Ascolta</button>`;
+  return `<article class="clip pod">${edit?mForm('audio',x,i):''}<h3>${esc(x.titolo||'')}</h3>${sub?`<p class="cf">${esc(sub)}</p>`:''}${med}${x.testo?`<p class="ct">${esc(x.testo)}</p>`:''}</article>`}
+function renderMedia(){const A=mview==='ascolta',L=A?D.media.audio:D.media.video;
+  let h=`<div class="seg" role="group" aria-label="Media"><button data-a="mview" data-v="guarda" type="button" aria-pressed="${!A}">Guarda</button><button data-a="mview" data-v="ascolta" type="button" aria-pressed="${A}">Ascolta</button></div>`;
+  if(edit)h+=`<p class="hint" style="margin:0 0 14px">Per aggiungere ${A?'un podcast':'un video'} mandalo a Claude in chat: il più recente va in cima.</p>`;
+  if(!L.length)h+=A?`<div class="empty"><b>Presto qui i primi podcast</b>Riflessioni da ascoltare con calma.</div>`:`<div class="empty"><b>Nessun video per ora</b>Presto qui ci sarà un nuovo video.</div>`;
+  else h+=`<div class="mlist">${L.map(A?aItem:vItem).join('')}</div>`;
+  $('#media-body').innerHTML=h;mEd=edit;
+  const el=$('#media-body video,#media-body audio');if(el&&!el.src){const w=document.createElement('p');w.className='hint';w.textContent='Sto caricando…';el.after(w);const done=()=>w.remove();el.addEventListener('loadeddata',done,{once:true});el.addEventListener('error',done,{once:true});hydrate(el,mGo)}mGo=false}
+document.addEventListener('input',e=>{const m=e.target.dataset&&e.target.dataset.me;if(!m)return;const [kd,i,f]=m.split('|');const x=(D.media[kd]||[])[+i];if(x){x[f]=e.target.value;changed()}});
 let lastTab=null;
 function render(){{const tt=tab();if(tt!==lastTab){lastTab=tt;const sc=document.getElementById('scr');if(sc)sc.scrollTop=0}}
   const t=tab();
   TABS.forEach(k=>{$('#s-'+k).hidden=k!==t});document.querySelectorAll('nav [data-t]').forEach(a=>a.setAttribute('aria-current',a.dataset.t===(NAVOF[t]||t)?'page':'false'));
-  if(t!=='clip'){const cv=$('#clip-body video');if(cv&&!cv.paused)cv.pause()}
-  renderHome();renderCanti();renderPreg();renderLett();renderAvv();renderDiario();if(t!=='clip'||!$('#clip-body video')||!!$('#clip-body .clipform')!==edit)renderClip();
+  if(t!=='media'){mview='guarda';mOn=null;document.querySelectorAll('#media-body video,#media-body audio').forEach(m=>{if(!m.paused)m.pause()})}
+  renderHome();renderCanti();renderPreg();renderLett();renderAvv();renderDiario();if(t!=='media'||!$('#media-body video,#media-body audio')||mEd!==edit)renderMedia();
   $('#editbtn').hidden=!canEdit;$('#editbtn').textContent=edit?'Fine modifiche':'Modifica';$('#pl-edit').hidden=!canEdit;
   $('#savebar').hidden=!dirty;barVis();
 }
@@ -726,7 +742,9 @@ document.addEventListener('click',e=>{
   if(a==='dopen'){if(openDia===id||e.target.closest('textarea'))return;openDia=id;renderDiario();const ta=document.querySelector('[data-dn="'+CSS.escape(id)+'"],[data-dt="'+CSS.escape(id)+'"]');if(ta)ta.focus();return}
   if(a==='dclose'){openDia=null;renderDiario();return}
   if(a==='cald'){selDay=selDay===b.dataset.d?null:b.dataset.d;renderDiario();const t=$('.dfilt')||$('.dday');if(t&&selDay)t.scrollIntoView({block:'start',behavior:'smooth'});return}
-  if(a==='clipgo'){clipOn='go';renderClip();return}
+  if(a==='mview'){mview=b.dataset.v==='ascolta'?'ascolta':'guarda';mOn=null;renderMedia();return}
+  if(a==='mgo'){mOn=b.dataset.m;mGo=true;renderMedia();return}
+  if(a==='mup'||a==='mdel'){const L=D.media[b.dataset.mk==='audio'?'audio':'video'],i=+b.dataset.i;if(!L||!L[i])return;if(a==='mdel')L.splice(i,1);else if(i>0)[L[i-1],L[i]]=[L[i],L[i-1]];mOn=null;changed();renderMedia();return}
   if(a==='calall'){selDay=null;renderDiario();return}
   if(a==='calp'||a==='caln'){let [Y,M]=calM.split('-').map(Number);M+=a==='caln'?1:-1;if(M<1){M=12;Y--}if(M>12){M=1;Y++}calM=Y+'-'+pad(M);renderDiario();return}
   if(a==='cadd'){addCanto(b);return}
@@ -767,7 +785,7 @@ fitApp();addEventListener('resize',fitApp);addEventListener('orientationchange',
 
 function build(){
   const json=JSON.stringify(D).replace(/</g,'\\u003c');
-  return '<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>'+RESET+'</style></head><body>'+SRC.title+'\n'+SRC.meta+'\n'+SRC.fonts+'\n'+SRC.st+'\n'+SRC.app+'\n<script id="dati" type="application/json">'+json+'<\/script>\n'+SRC.main+'</body></html>';
+  return '<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>'+RESET+'</style></head><body>'+SRC.title+'\n'+(SRC.search?SRC.search+'\n':'')+SRC.meta+'\n'+SRC.fonts+'\n'+SRC.st+'\n'+SRC.app+'\n<script id="dati" type="application/json">'+json+'<\/script>\n'+SRC.main+'</body></html>';
 }
 $('#savebtn').addEventListener('click',async()=>{
   if(!art){$('#savemsg').textContent='Da qui non si può salvare.';return}
