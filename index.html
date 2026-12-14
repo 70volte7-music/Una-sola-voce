@@ -18,6 +18,7 @@ body{background:var(--bg);color:var(--ink);font:1rem/1.55 "Source Sans 3",system
 /* guscio fisso: intestazione in alto, menu in basso, solo il contenuto scorre */
 html,body{height:100%;overflow:hidden}
 #app{position:fixed;top:0;left:0;right:0;bottom:0;height:auto;display:flex;flex-direction:column}
+html{background:var(--bg)}
 #app>header{flex:none;margin-top:0}
 #scr{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 #app>#foot{position:relative;flex:none}
@@ -786,6 +787,13 @@ $('#themebtn').addEventListener('click',()=>{const dark=(document.body.dataset.t
 const footRO=new ResizeObserver(()=>document.documentElement.style.setProperty('--foot',$('#foot').offsetHeight+'px'));footRO.observe($('#foot'));
 function fitApp(){document.documentElement.style.setProperty('--apph',window.innerHeight+'px')}
 fitApp();addEventListener('resize',fitApp);addEventListener('orientationchange',()=>setTimeout(fitApp,300));
+/* iPhone: dopo la tastiera o al ritorno nell'app la pagina puo restare spostata e il menu sembra salire: la rimettiamo a zero */
+function fixVP(){if(isTxt(document.activeElement))return;const se=document.scrollingElement||document.documentElement;if(window.scrollY||se.scrollTop||document.body.scrollTop){window.scrollTo(0,0);se.scrollTop=0;document.body.scrollTop=0}fitApp()}
+const fixLater=()=>{fixVP();setTimeout(fixVP,150);setTimeout(fixVP,500)};
+document.addEventListener('focusout',()=>setTimeout(fixLater,60));
+addEventListener('pageshow',fixLater);addEventListener('focus',fixLater);addEventListener('scroll',()=>{if(!isTxt(document.activeElement))fixVP()},{passive:true});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)fixLater()});
+if(window.visualViewport){visualViewport.addEventListener('resize',fixLater);visualViewport.addEventListener('scroll',()=>{if(!isTxt(document.activeElement))fixVP()})}
 
 function build(){
   const json=JSON.stringify(D).replace(/</g,'\\u003c');
