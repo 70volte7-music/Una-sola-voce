@@ -164,6 +164,11 @@ h2{font:700 1.75rem/1.1 'Crimson Pro',Georgia,serif;letter-spacing:-.01em;margin
 .pled p{margin:8px 0;opacity:.85;font-size:.95rem}
 .pl-x{min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);color:#fff;font:700 .95rem "Source Sans 3",sans-serif;cursor:pointer}
 .pl-tt b{display:block;font:700 1.3rem/1.15 'Crimson Pro',Georgia,serif}
+.pl-r{display:flex;gap:8px;align-items:center}
+#pl-rep1{width:46px;height:46px;flex:none;padding:0;border-radius:999px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);color:#fff;display:grid;place-items:center;cursor:pointer;opacity:.8}
+#pl-rep1 svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#pl-rep1[aria-pressed=true]{background:#f0cf8a;border-color:#f0cf8a;color:#3b0f1b;opacity:1}
+.plrep{margin:0;color:#f0cf8a;font-weight:700;font-size:.92rem}
 .pl-tt span{display:block;opacity:.8;font-size:.9rem}
 #pl-slot audio{display:block;width:100%}
 #pl-nav{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;text-align:center;font-size:.9rem}
@@ -294,7 +299,7 @@ nav a[aria-current=page] svg{background:var(--lil);border-radius:999px;padding:3
 </div></header>
 <div id="scr"><main class="wrap">
 <section id="s-home"><div id="home-body"></div></section>
-<section id="s-canti" hidden=""><h2>Canti</h2><p class="sub">I canti da ripassare: tocca un canto per ascoltarlo, il cuore per metterlo tra i preferiti.</p><div id="canti-body"></div></section>
+<section id="s-canti" hidden=""><h2>Canti</h2><p class="sub">I canti da ripassare: tocca un canto per ascoltarlo (finito un canto parte il successivo), il cuore per metterlo tra i preferiti.</p><div id="canti-body"></div></section>
 <section id="s-preghiera" hidden=""><a class="back" href="#home">‹ Home</a><h2>Antifona</h2><p class="sub" id="preg-sub">Tocca l’antifona per salvarla nella tua risonanza.</p><div id="preg-body"></div></section>
 <section id="s-letture" hidden=""><h2>Letture del giorno</h2><p class="sub" id="lett-sub">Le letture della Messa di oggi.</p><div id="lett-body"></div></section>
 <section id="s-avvisi" hidden=""><h2>Appuntamenti e avvisi</h2><p class="sub">Prove, Messe e tutto quello che c'è da sapere.</p><div id="avv-body"></div></section>
@@ -304,7 +309,8 @@ nav a[aria-current=page] svg{background:var(--lil);border-radius:999px;padding:3
 <div id="pl-back" hidden="" data-a="pclose"></div>
 <div id="player" hidden="">
 <div class="pl-top wrap">
-<div class="pl-head"><button class="pl-x" id="pl-close" type="button">‹ Indietro</button><div class="pl-tt"><b id="pl-t"></b><span id="pl-s"></span></div><button class="pl-x" id="pl-edit" type="button" hidden="">Modifica testo</button></div>
+<div class="pl-head"><button class="pl-x" id="pl-close" type="button">‹ Indietro</button><div class="pl-tt"><b id="pl-t"></b><span id="pl-s"></span></div><div class="pl-r"><button id="pl-rep1" type="button" aria-pressed="false" aria-label="Ripeti sempre questo canto" title="Ripeti sempre questo canto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m17 2 4 4-4 4"></path><path d="M3 11v-1a4 4 0 0 1 4-4h14"></path><path d="m7 22-4-4 4-4"></path><path d="M21 13v1a4 4 0 0 1-4 4H3"></path><text x="12" y="15.4" text-anchor="middle" font-size="10" font-weight="800" font-family="Source Sans 3,Arial,sans-serif" fill="currentColor" stroke="none">1</text></svg></button><button class="pl-x" id="pl-edit" type="button" hidden="">Modifica testo</button></div></div>
+<p class="plrep" id="pl-rep" hidden="">🔂 Questo canto si ripete: tocca di nuovo il tasto per smettere.</p>
 <div id="pl-slot"></div>
 <div id="pl-nav" hidden=""><button data-a="prev" type="button">‹ Prima</button><span id="pl-pos"></span><button data-a="next" type="button">Dopo ›</button></div>
 </div>
@@ -383,6 +389,7 @@ const unparse=R=>(R||[]).map(r=>(r.g?'\n':'')+(r.r?'*':'')+r.s).join('\n');
 
 /* ---------- player: one audio element for the whole app ---------- */
 const PL=document.createElement('audio');PL.controls=true;PL.preload='auto';
+let plistK='canti',rep1=false;const PLK={pref:'preferiti',messa:'canti della Messa',canti:'canti'};
 let lis=[],prog=null;
 function plMsg(t){let m=$('#pl-err');if(!m){m=document.createElement('p');m.id='pl-err';m.className='nosync';$('#pl-slot').append(m)}m.textContent=t}
 function loadPL(c){
@@ -405,9 +412,10 @@ function openPlayer(id,keep){
   $('#pl-lyr').innerHTML='<div class="prog" aria-hidden="true"></div>'+(c.righe||[]).map((r,j)=>`<li data-k="${j}" class="${r.g?'gap':''}${r.r?' rit':''}">${esc(r.s)}</li>`).join('')+(has?'':'<p class="nosync">Le parole non sono ancora sincronizzate con la musica.</p>');
   lis=[...document.querySelectorAll('#pl-lyr li')];prog=$('#pl-lyr .prog');
   lis.forEach((li,j)=>li.addEventListener('click',()=>{const t=c.righe[j].t;if(t==null)return;PL.currentTime=Math.max(0,t-.3);const p=PL.play();if(p&&p.catch)p.catch(()=>{})}));
+  if(plist&&!plist.includes(id))plist=null;
   const n=plist?plist.length:0,i=plist?plist.indexOf(id):-1;
   $('#pl-nav').hidden=!(n>1);
-  if(n>1){$('#pl-pos').textContent=`${i+1} di ${n} preferiti`;$('#pl-nav [data-a=prev]').disabled=i<=0;$('#pl-nav [data-a=next]').disabled=i>=n-1;const nx=find(plist[i+1]);if(nx)fetchMedia(vsrc(nx),true).catch(()=>{})}
+  if(n>1){$('#pl-pos').textContent=`${i+1} di ${n} ${PLK[plistK]||'canti'}`;$('#pl-nav [data-a=prev]').disabled=false;$('#pl-nav [data-a=next]').disabled=false;const nx=find(plist[(i+1)%n]);if(nx)fetchMedia(vsrc(nx),true).catch(()=>{})}
   $('#player').hidden=false;barVis();$('#pl-scroll').scrollTop=0;
   if(!(keep&&PL.dataset.cur===vsrc(c)))loadPL(c);upd();
 }
@@ -429,8 +437,11 @@ function upd(){
 function loop(){upd();if(!PL.paused)raf=requestAnimationFrame(loop)}
 PL.addEventListener('play',()=>{cancelAnimationFrame(raf);loop()});
 PL.addEventListener('seeked',upd);PL.addEventListener('timeupdate',upd);
-PL.addEventListener('ended',()=>{if(!plist||!cur)return;const i=plist.indexOf(cur);if(i>=0&&i<plist.length-1)openPlayer(plist[i+1])});
+/* finito un canto parte il successivo; dopo l'ultimo si ricomincia dal primo (con la ripetizione attiva, PL.loop ripete lo stesso) */
+PL.addEventListener('ended',()=>{if(rep1||plEdit||!plist||!cur||plist.length<2)return;const i=plist.indexOf(cur);if(i<0)return;openPlayer(plist[(i+1)%plist.length])});
 $('#pl-slot').append(PL);
+function repUI(){PL.loop=rep1;const b=$('#pl-rep1'),l=rep1?'Smetti di ripetere questo canto':'Ripeti sempre questo canto';b.setAttribute('aria-pressed',rep1);b.setAttribute('aria-label',l);b.title=l;$('#pl-rep').hidden=!rep1}
+$('#pl-rep1').addEventListener('click',()=>{rep1=!rep1;repUI()});repUI();
 $('#pl-close').addEventListener('click',closePlayer);
 $('#pl-edit').addEventListener('click',()=>{if(plEdit){const a=document.activeElement;if(a&&a.blur)a.blur();openPlayer(cur,true)}else showEditor()});
 
@@ -653,7 +664,7 @@ let openEv=null;
 const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
 const linkSong=name=>{const n=norm(name);if(n.length<5)return null;return D.canti.find(c=>{const t=norm(c.t);return t.length>=5&&(t.startsWith(n)||n.startsWith(t))})||null};
 function evx(x){const v=x.v,C=v.canti||[],g=(v.g==='sab'||v.g==='dom')?v.g:'';
-  let h=`<div class="evx ${g}">`+(C.length?`<p class="evh">Canti della Messa</p><ol class="clist">${C.map(s=>{const c=linkSong(s);return `<li>${c&&isK(c)?`<button class="clink" data-a="pop" data-id="${esc(c.id)}" type="button">${esc(s)}</button>`:esc(s)}</li>`}).join('')}</ol>`:`<p class="evh">I canti non sono ancora stati inseriti.</p>`);
+  let h=`<div class="evx ${g}">`+(C.length?`<p class="evh">Canti della Messa</p><ol class="clist">${C.map(s=>{const c=linkSong(s);return `<li>${c&&isK(c)?`<button class="clink" data-a="pop" data-id="${esc(c.id)}" data-ev="${x.i}" type="button">${esc(s)}</button>`:esc(s)}</li>`}).join('')}</ol>`:`<p class="evh">I canti non sono ancora stati inseriti.</p>`);
   if(edit)h+=`<label>Canti (uno per riga)<textarea data-ac="${x.i}">${esc(C.join('\n'))}</textarea></label>`;
   return h+'</div>'}
 function agenda(L,ctx){let h='<div class="agl">';
@@ -725,9 +736,9 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,id=b.dataset.id;
   if(a==='play'){const c=find(id);if(!c)return;setModal(false);
     if(!isK(c)){openVid=openVid===id?null:id;renderCanti();return}
-    plist=b.dataset.ctx==='pref'?prefList().filter(isK).map(x=>x.id):null;openPlayer(id);return}
-  if(a==='playall'){const L=prefList().filter(isK).map(x=>x.id);if(!L.length)return;plist=L;openPlayer(L[0]);return}
-  if(a==='prev'||a==='next'){if(!plist||!cur)return;const i=plist.indexOf(cur)+(a==='next'?1:-1);if(i>=0&&i<plist.length)openPlayer(plist[i]);return}
+    const pf=b.dataset.ctx==='pref';plist=(pf?prefList():D.canti).filter(isK).map(x=>x.id);plistK=pf?'pref':'canti';openPlayer(id);return}
+  if(a==='playall'){const L=prefList().filter(isK).map(x=>x.id);if(!L.length)return;plist=L;plistK='pref';openPlayer(L[0]);return}
+  if(a==='prev'||a==='next'){if(!plist||!cur)return;const n=plist.length,j=plist.indexOf(cur);if(j<0)return;openPlayer(plist[(j+(a==='next'?1:n-1))%n]);return}
   if(a==='fav'){const i=PREF.indexOf(id);if(i<0)PREF.push(id);else PREF.splice(i,1);store.set('coro-pref',PREF);
     if(cview==='pref'||!document.querySelector('.seg')){renderCanti();return}
     document.querySelectorAll('.heart[data-id="'+CSS.escape(id)+'"]').forEach(h=>{const on=PREF.includes(id);h.setAttribute('aria-pressed',on);h.setAttribute('aria-label',on?'Togli dai preferiti':'Aggiungi ai preferiti')});
@@ -764,7 +775,7 @@ document.addEventListener('click',e=>{
   if(a==='evo'){if(e.target.closest('button,textarea'))return;const i=+b.dataset.i;
     if(tab()!=='avvisi'){openEv=i;location.hash='#avvisi';setTimeout(()=>{const x=document.querySelector('.evx');if(x)x.scrollIntoView({block:'center',behavior:'smooth'})},80);return}
     openEv=openEv===i?null:i;renderAvv();return}
-  if(a==='pop'){plist=null;openPlayer(id);setModal(true);return}
+  if(a==='pop'){const v=D.avvisi[+b.dataset.ev],L=[];((v&&v.canti)||[]).forEach(s=>{const c=linkSong(s);if(c&&isK(c)&&!L.includes(c.id))L.push(c.id)});plist=L.includes(id)?L:null;plistK='messa';openPlayer(id);setModal(true);return}
   if(a==='pclose'){closePlayer();return}
   if(a==='aadd'){const dt=$('#a-day').value,o=$('#a-o').value.trim(),t=$('#a-t').value.trim(),d=$('#a-d').value.trim(),g=(document.querySelector('input[name=a-g]:checked')||{}).value||'';
     if(!dt||!t){$('#a-err').textContent='Scegli il giorno e scrivi che cosa.';return}
